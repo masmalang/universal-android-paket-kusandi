@@ -15,9 +15,6 @@ clang = false
 host = ["@CARGO_TARGET_NAME@"]
 target = [
     "aarch64-linux-android",
-    "armv7-linux-androideabi",
-    "i686-linux-android",
-    "x86_64-linux-android",
 ]
 rustc = "@RUSTC@"
 cargo = "@CARGO@"
@@ -54,7 +51,7 @@ debuginfo-level-std = 0
 debuginfo-level-tools = 0
 compress-debuginfo = "off"
 codegen-units = 4
-codegen-units-std = 1
+codegen-units-std = 16
 thin-lto-import-instr-limit = 10
 jemalloc = false
 channel = "stable"
@@ -68,7 +65,7 @@ rpath = true
 
 [target.aarch64-linux-android]
 llvm-config = "@TERMUX_PREFIX@/bin/llvm-config"
-profiler = true
+profiler = false
 
 [target.armv7-linux-androideabi]
 llvm-config = "@TERMUX_PREFIX@/bin/llvm-config"
