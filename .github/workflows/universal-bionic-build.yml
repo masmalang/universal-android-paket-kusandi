@@ -169,7 +169,7 @@ jobs:
             bionic-ccache-v2-${{ matrix.arch }}-
 
       - name: Download & extract Stage 0 Base .deb packages (${{ matrix.arch }})
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: debs-base-${{ matrix.arch }}
           path: /tmp/base-debs
@@ -268,13 +268,13 @@ jobs:
             bionic-ccache-v2-${{ matrix.arch }}-
 
       - name: Download Stage 0 Base .deb packages (${{ matrix.arch }})
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: debs-base-${{ matrix.arch }}
           path: /tmp/base-debs
 
       - name: Download Stage 1A LLVM/Native toolchain .deb packages (${{ matrix.arch }})
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: debs-shard-${{ matrix.arch }}-llvm-native
@@ -360,13 +360,13 @@ jobs:
             bionic-ccache-v2-${{ matrix.arch }}-
 
       - name: Download Stage 0 Base .deb packages (${{ matrix.arch }})
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: debs-base-${{ matrix.arch }}
           path: /tmp/base-debs
 
       - name: Download Stage 1A LLVM/Native toolchain .deb packages (${{ matrix.arch }})
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: debs-shard-${{ matrix.arch }}-llvm-native
@@ -440,7 +440,7 @@ jobs:
           sudo apt-get install -y -qq dpkg-dev apt-utils patchelf jq tar gzip xz-utils
 
       - name: Download & merge all .deb artifacts (Stage 0 + Stage 1A + Stage 1B)
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: debs-*
           path: /tmp/all-debs
